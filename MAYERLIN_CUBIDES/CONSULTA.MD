@@ -231,4 +231,55 @@ En lugar de tener muchos callbacks dentro de otros, **las promesas** encadenan a
 
 👉 **En resumen**: las promesas organizan mejor el flujo asíncrono, haciendo el código más fácil de leer y mantener.
 
+### Pregunta 5: Async/Await (Azúcar sintáctico)
 
+* **5.1.** ¿Qué son las palabras clave **`async`** y **`await`**? ¿Qué problema vienen a solucionar o mejorar en comparación con el uso de `.then()` y `.catch()`?
+* **5.2.** A menudo se dice que `async/await` es "azúcar sintáctico" sobre las Promesas. ¿Qué significa esta afirmación? Explícalo con tus palabras.
+* **5.3.** Tomando como base el código que creaste para la pregunta 4.3, reescríbelo utilizando la sintaxis `async/await` y un bloque `try...catch` para manejar tanto el caso de éxito como el de error.
+
+**[ **5.1.** Las palabras clave async y await simplifican el uso de promesas en JavaScript.
+**async** indica que una función devuelve una promesa y **await** detiene su ejecución hasta que la promesa se resuelva.
+Hacen el código más claro y fácil de leer que usando .then() y .catch().]**
+
+**5.2.** Cuando se dice que **async/await** es “azúcar sintáctico”, se quiere decir que no cambia cómo funcionan las promesas, solo hace que el código sea más fácil de leer y escribir.
+Es como una forma más ordenada de hacer lo mismo que ya hacían las promesas tradicionales.
+
+**5.3.**
+// Simulación de una promesa (como en el ejemplo anterior)
+function obtenerDatos() {
+  return new Promise((resolve, reject) => {
+    const exito = true; // cambia a false para probar el error
+    setTimeout(() => {
+      if (exito) {
+        resolve("✅ Datos obtenidos correctamente");
+      } else {
+        reject("❌ Error al obtener los datos");
+      }
+    }, 2000);
+  });
+}
+
+// Versión con async/await
+async function ejecutar() {
+  try {
+    const resultado = await obtenerDatos(); // espera a que la promesa se resuelva
+    console.log(resultado);
+  } catch (error) {
+    console.error(error); // maneja el error si la promesa fue rechazada
+  } finally {
+    console.log("Proceso finalizado");
+  }
+}
+
+// Ejecutar la función
+ejecutar();
+
+**Explicación breve:**
+
+**await** detiene la ejecución hasta que la promesa termine (éxito o error).
+
+**try** contiene el código que puede fallar.
+
+**catch** captura el error si ocurre.
+
+**finally** se ejecuta siempre, sin importar el resultado.
