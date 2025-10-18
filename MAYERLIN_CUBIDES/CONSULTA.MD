@@ -198,5 +198,37 @@ Su función principal en el desarrollo de software es ayudar a los programadores
 **Propósito**: Indican que el error proviene del servidor, aunque la solicitud del cliente era válida.
 **Ejemplo**: 500 Internal Server Error → El servidor encontró un problema inesperado al procesar la solicitud.
 
+### Pregunta 4: Las Promesas (La solución elegante)
+
+* **4.1.** ¿Qué es una **Promesa (`Promise`)** en JavaScript? Describe detalladamente sus tres estados posibles: `pending`, `fulfilled` y `rejected`.
+* **4.2.** ¿Cómo resuelven las promesas el problema del "Callback Hell"? Explica el papel que juegan los métodos `.then()`, `.catch()` y `.finally()` en el manejo de una promesa.
+
+**[4.1**. Una **Promesa** (Promise) en JavaScript es un objeto que representa la eventual finalización o el fracaso de una operación asíncrona.
+Permite manejar tareas que tardan en completarse (como solicitudes a una API o lectura de archivos) sin bloquear el resto del código.
+
+**Estados de una Promesa:**
+
+**pending (pendiente)**:
+La promesa está en proceso; aún no se sabe si tendrá éxito o fallará.
+→ Ejemplo: se envió la solicitud, pero aún no llega la respuesta.
+
+**fulfilled (cumplida)**:
+La operación se completó correctamente y la promesa devuelve un resultado.
+→ Ejemplo: la API respondió con los datos esperados.
+
+**rejected (rechazada)**:
+Ocurrió un error o la operación falló.
+→ Ejemplo: el servidor no respondió o hubo un error de conexión.]**
+
+**4.2.** Las promesas resuelven el problema del **“Callback Hell”** al permitir escribir código asíncrono de forma más ordenada y legible, evitando la anidación excesiva de funciones.
+En lugar de tener muchos callbacks dentro de otros, **las promesas** encadenan acciones con métodos específicos:
+
+**.then() →** Se ejecuta cuando la promesa se cumple (fulfilled). Recibe el resultado exitoso.
+
+**.catch() →** Se ejecuta si la promesa falla (rejected). Maneja los errores de forma clara.
+
+**.finally() →** Se ejecuta siempre, sin importar si la promesa fue cumplida o rechazada (por ejemplo, para limpiar recursos o mostrar un mensaje final).
+
+👉 **En resumen**: las promesas organizan mejor el flujo asíncrono, haciendo el código más fácil de leer y mantener.
 
 
