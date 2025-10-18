@@ -146,3 +146,57 @@ mostrarDatos();
 
 🎯 Conclusión: El Callback Hell es un problema común en JavaScript al trabajar con código asíncrono, pero no es algo con lo que tengas que vivir. Al adoptar Promises y Async/Await, puedes evitar la "Pirámide de la Perdición" y hacer tu código más legible, mantenible y eficiente**
 
+
+### Pregunta 3: El Mundo de las APIs 
+
+* **3.1.** ¿Qué es una **API** ? Explícalo de forma sencilla, como si se lo estuvieras explicando a alguien que no es programador.
+
+Una API es como un puente o mensajero que permite que dos programas se comuniquen y compartan información. Por ejemplo, una app del clima usa una API para pedir los datos del tiempo a otro servicio sin tener que saber cómo funciona por dentro.
+
+* **3.2.** ¿Qué es una **API REST**? Describe brevemente sus características principales o principios.
+
+Una API REST es una interfaz que permite la comunicación entre aplicaciones a través de internet usando reglas simples basadas en HTTP. Utiliza métodos como GET, POST, PUT y DELETE, y normalmente envía los datos en formato JSON.
+
+* **3.3.** ¿Qué es un **Endpoint**? En el contexto de la API de Rick and Morty (`https://rickandmortyapi.com/api/character/2`), ¿qué parte de la URL representa el endpoint y qué información específica esperarías obtener de él?
+
+Un endpoint es una dirección específica de una API usada para acceder a cierta información.
+En https://rickandmortyapi.com/api/character/2, el endpoint es /api/character/2 y devuelve los datos del personaje con ID 2, como su nombre, estado, especie y origen.
+
+
+* **3.4.** ¿Para qué sirve una herramienta como **Postman** o **Thunder Client** (la extensión de VS Code)? Describe su función principal en el desarrollo de software.
+
+Herramientas como Postman o Thunder Client se utilizan para probar y trabajar con APIs.
+Permiten enviar solicitudes (como GET, POST, PUT, DELETE) a una API y ver de inmediato las respuestas que devuelve, sin necesidad de escribir código.
+
+Su función principal en el desarrollo de software es ayudar a los programadores a verificar que una API funciona correctamente, revisar los datos que envía o recibe y detectar errores antes de integrar la API en una aplicación.
+
+
+* **3.5. Códigos de Estado HTTP:** Investiga y explica qué representa cada una de las siguientes familias de códigos de estado. Para cada familia, menciona al menos un ejemplo de código específico y lo que significa. 🆕
+    
+* **Codigos (100-199):** ¿Cuál es su propósito general?, ¿Qué indican este tipo de respuestas?
+
+**Propósito:** Indican que la solicitud fue recibida y el servidor continúa procesándola.
+**Ejemplo**: 100 Continue → El servidor recibió los encabezados y el cliente puede seguir enviando el resto de la solicitud.
+    
+* **Codigos (200-299):** ¿Cuál es su propósito general?, ¿Qué indican este tipo de respuestas?
+
+**Propósito**: Indican que la solicitud se realizó correctamente.
+**Ejemplo**: 200 OK → Todo salió bien; el servidor devolvió la respuesta solicitada.
+
+* **Codigos (300-399):** ¿Cuál es su propósito general?, ¿Qué indican este tipo de respuestas?
+
+**Propósito**: Indican que el cliente debe realizar una acción adicional para completar la solicitud (por ejemplo, ir a otra URL).
+**Ejemplo**: 301 Moved Permanently → El recurso fue movido de forma permanente a una nueva dirección.
+
+* **Codigos (400-499):** ¿Cuál es su propósito general?, ¿Qué indican este tipo de respuestas?
+
+**Propósito**: Indican que la solicitud del cliente tiene un error (mal escrita, no autorizada, etc.).
+**Ejemplo**: 404 Not Found → El servidor no encontró el recurso solicitado.
+
+* **Codigos (500-599):** ¿Cuál es su propósito general?, ¿Qué indican este tipo de respuestas?
+
+**Propósito**: Indican que el error proviene del servidor, aunque la solicitud del cliente era válida.
+**Ejemplo**: 500 Internal Server Error → El servidor encontró un problema inesperado al procesar la solicitud.
+
+
+
