@@ -91,4 +91,58 @@ Uncaught RangeError: Maximum call stack size exceeded
 
  ]** 
 
+ ### Pregunta 2: Los Callbacks
+
+* **2.1.** ¿Qué es un **"callback"** en JavaScript? Explica con tus propias palabras para qué se utilizaban principalmente en el contexto asíncrono.
+* **2.2.** Investiga en internet sobre el término **"Callback Hell"** o **"Pyramid of Doom"**. Pega un ejemplo de código que lo ilustre y explica por qué esa estructura es problemática para la legibilidad y el mantenimiento del código a largo plazo.
+
+**[2.1.Un callback en JavaScript es una función que se ejecuta después de que otra termina su tarea. Sirve para que el programa espere a que algo ocurra antes de seguir con lo siguiente, especialmente cuando las tareas tardan un poco, como al pedir datos a un servidor. Es como lavar un plato: primero lo mojas, luego aplicas jabón y después lo enjuagas; cada paso depende del anterior. ]**
+
+**[2.2.  ]**
+
+Callback Hell o Pyramid of Doom
+
+El término “Callback Hell” (también conocido como “Pyramid of Doom”) describe una situación en la que hay demasiadas funciones callback anidadas unas dentro de otras, haciendo que el código se vuelva difícil de leer, mantener y depurar. Esto ocurría comúnmente en JavaScript antes de la introducción de las Promises y async/await, cuando se usaban callbacks para manejar operaciones asíncronas.
+
+🧩 Ejemplo de Callback Hell
+
+getUser(1, function(user) {
+  getPosts(user.id, function(posts) {
+    getComments(posts[0].id, function(comments) {
+      getLikes(comments[0].id, function(likes) {
+        console.log("Likes:", likes);
+      });
+    });
+  });
+});
+En este ejemplo, cada función depende de la anterior y se anida dentro de ella, creando una estructura de sangrías que se asemeja a una “pirámide”.
+Esto es problemático porque complica la lectura, el manejo de errores y el mantenimiento del código a medida que el proyecto crece.
+
+✅ Versión mejorada con Promises y async/await
+Con Promises:
+
+fetchUser()
+  .then(user => fetchPosts(user.id))
+  .then(posts => fetchComments(posts[0].id))
+  .then(comments => console.log("Comments:", comments))
+  .catch(error => console.error("Error:", error));
+
+Con async/await:
+
+async function mostrarDatos() {
+  try {
+    const user = await fetchUser();
+    const posts = await fetchPosts(user.id);
+    const comments = await fetchComments(posts[0].id);
+    console.log("Comments:", comments);
+  } catch (error) {
+    console.error("Error:", error);
+  }
+}
+
+mostrarDatos();
+
+
+
+🎯 Conclusión: El Callback Hell es un problema común en JavaScript al trabajar con código asíncrono, pero no es algo con lo que tengas que vivir. Al adoptar Promises y Async/Await, puedes evitar la "Pirámide de la Perdición" y hacer tu código más legible, mantenible y eficiente**
 
